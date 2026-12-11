@@ -1,0 +1,29 @@
+{
+  "name": "typeflow-bridge",
+  "displayName": "TypeFlow VS Code Bridge",
+  "description": "Connects Visual Studio Code to TypeFlow for deterministic, focus-safe auto-typing.",
+  "version": "1.0.0",
+  "publisher": "typeflow",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "typeflow.reconnect",
+        "title": "TypeFlow: Reconnect Bridge"
+      },
+      {
+        "command": "typeflow.status",
+        "title": "TypeFlow: Show Connection Status"
+      }
+    ]
+  }
+}
