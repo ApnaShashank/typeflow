@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptFlow</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>PromptFlow</h1>
+        <p class="subtitle">ChatGPT Prompt Queue</p>
+      </div>
+      <span id="statusBadge" class="badge idle">IDLE</span>
+    </header>
+
+    <div class="tabs">
+      <button id="tabQueue" class="tab active" type="button">1. Prompt Queue</button>
+      <button id="tabTemplate" class="tab" type="button">2. Get Questions Prompt</button>
+    </div>
+
+    <!-- Tab 1: Queue & Runner -->
+    <section id="panelQueue" class="panel active">
+      <div class="field">
+        <div class="field-head">
+          <label for="questionsInput">Paste Questions (1 per line)</label>
+          <span id="questionCount" class="muted">0 questions</span>
+        </div>
+        <textarea
+          id="questionsInput"
+          rows="6"
+          placeholder="1. Explain closures in JavaScript simply&#10;2. What is the difference between let and const?&#10;3. How does async/await work?"
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label>Typing Speed Mode</label>
+        <div class="speed-pills" role="group" aria-label="Typing Speed Mode">
+          <button type="button" class="speed-pill active" data-speed="slow">Slow (Natural)</button>
+          <button type="button" class="speed-pill" data-speed="medium">Medium</button>
+          <button type="button" class="speed-pill" data-speed="fast">Fast</button>
+          <button type="button" class="speed-pill" data-speed="instant">Instant</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="minScrollSec">Min Scroll/Read (sec)</label>
+          <input id="minScrollSec" type="number" min="2" max="60" value="5" />
+        </div>
+        <div class="field">
+          <label for="maxScrollSec">Max Scroll/Read (sec)</label>
+          <input id="maxScrollSec" type="number" min="3" max="120" value="15" />
+        </div>
+      </div>
+
+      <div class="field checkbox-row">
+        <input id="humanMouse" type="checkbox" checked />
+        <label for="humanMouse">Show natural mouse cursor &amp; safe clicks</label>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span id="progressText">0 / 0 completed</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="statusMessage" class="status-msg">Open chatgpt.com and click Start.</p>
+      </div>
+
+      <div class="controls">
+        <button id="btnStart" class="btn primary" type="button">Start</button>
+        <button id="btnPause" class="btn secondary" type="button" disabled>Pause</button>
+        <button id="btnStop" class="btn danger" type="button" disabled>Stop</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Generator Prompt Template -->
+    <section id="panelTemplate" class="panel">
+      <p class="help-text">
+        Is prompt ko copy karke kisi bhi AI (Gemini/Claude/ChatGPT) mein paste karein—wo aapko
+        clean list dega, jise aap <strong>Prompt Queue</strong> tab mein paste karke Start kar sakte hain.
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="genCount">How many questions?</label>
+          <input id="genCount" type="number" min="5" max="100" value="25" />
+        </div>
+        <div class="field">
+          <label for="genTopic">Topic (Optional)</label>
+          <input id="genTopic" type="text" placeholder="e.g. Web Dev, Tech, Daily life" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="templatePreview">Ready-to-Copy Prompt</label>
+        <textarea id="templatePreview" rows="8" readonly></textarea>
+      </div>
+
+      <button id="btnCopyTemplate" class="btn primary full" type="button">
+        Copy Prompt Template
+      </button>
+    </section>
+
+    <footer class="footer">
+      <span class="muted">PromptFlow v1.0</span>
+      <a
+        id="whatsappLink"
+        class="wa-link"
+        href="https://chat.whatsapp.com/HnAo68YRFS4KOI7RD0EOkX"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Join WhatsApp Community ↗
+      </a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

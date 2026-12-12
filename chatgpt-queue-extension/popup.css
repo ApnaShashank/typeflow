@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 370px;
+  background: #111318;
+  color: #f5f5f5;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+}
+
+.app {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #303440;
+}
+
+h1 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #303440;
+  background: #1b1e26;
+  text-transform: uppercase;
+}
+
+.badge.running {
+  color: #7c9cff;
+  border-color: #7c9cff66;
+  background: #7c9cff1a;
+}
+
+.badge.paused {
+  color: #fbbf24;
+  border-color: #fbbf2466;
+  background: #fbbf241a;
+}
+
+.badge.completed {
+  color: #34d399;
+  border-color: #34d39966;
+  background: #34d3991a;
+}
+
+.badge.error {
+  color: #f87171;
+  border-color: #f8717166;
+  background: #f871711a;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.tab {
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #303440;
+  background: #1b1e26;
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #f5f5f5;
+  border-color: #7c9cff;
+  background: #7c9cff1a;
+}
+
+.panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel.active {
+  display: flex;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+label {
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.muted {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+textarea,
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  background: #1b1e26;
+  border: 1px solid #303440;
+  border-radius: 6px;
+  padding: 7px 8px;
+  color: #f5f5f5;
+  font-size: 11px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: #7c9cff;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+}
+
+.checkbox-row input {
+  accent-color: #7c9cff;
+}
+
+.progress-box {
+  background: #1b1e26;
+  border: 1px solid #303440;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: #111318;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #7c9cff;
+  transition: width 0.2s ease;
+}
+
+.status-msg {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.35;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.btn {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: #7c9cff;
+  color: #111318;
+}
+
+.btn.secondary {
+  background: #262b36;
+  border-color: #303440;
+  color: #f5f5f5;
+}
+
+.btn.danger {
+  background: #f8717122;
+  border-color: #f8717166;
+  color: #f87171;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.help-text {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.speed-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.speed-pill {
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid #303440;
+  background: #1b1e26;
+  color: #9ca3af;
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.speed-pill:hover {
+  border-color: #7c9cff88;
+  color: #f5f5f5;
+}
+
+.speed-pill.active {
+  background: #7c9cff22;
+  border-color: #7c9cff;
+  color: #7c9cff;
+  font-weight: 600;
+}
+
+.footer {
+  padding-top: 8px;
+  border-top: 1px solid #303440;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wa-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: #34d399;
+  text-decoration: none;
+}
+
+.wa-link:hover {
+  text-decoration: underline;
+}

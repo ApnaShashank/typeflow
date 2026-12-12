@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PromptFlow — ChatGPT Prompt Queue",
+  "version": "1.0.0",
+  "description": "Run a saved queue of prompts sequentially in ChatGPT with natural reading/scrolling pauses and a built-in question generator template.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PromptFlow"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
